@@ -13,7 +13,7 @@ Windows+V. No account, no network, no tracking.
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/macOS-13%2B-black.svg)](#requirements)
 [![Swift](https://img.shields.io/badge/Swift-5.9-orange.svg)](#build-from-source)
-[![Build](https://github.com/OWNER/ClipVault/actions/workflows/build-macos.yml/badge.svg)](https://github.com/OWNER/ClipVault/actions/workflows/build-macos.yml)
+[![Build](https://github.com/yousefmoh2399/mac-clipboard/actions/workflows/build-macos.yml/badge.svg)](https://github.com/yousefmoh2399/mac-clipboard/actions/workflows/build-macos.yml)
 
 ![ClipVault](mockup.png)
 
@@ -41,7 +41,7 @@ Windows+V. No account, no network, no tracking.
 
 ## Download & install
 
-1. Go to **[Releases](https://github.com/OWNER/ClipVault/releases)** and download
+1. Go to **[Releases](https://github.com/yousefmoh2399/mac-clipboard/releases)** and download
    the latest `ClipVault.dmg` (or `ClipVault-macOS.zip`).
 2. Open the DMG and drag **ClipVault** into **Applications**
    (or unzip and move `ClipVault.app` there).
@@ -76,7 +76,7 @@ macOS 13 (Ventura) or later. Apple Silicon and Intel.
 Requires Xcode or the Command Line Tools (`xcode-select --install`).
 
 ```bash
-git clone https://github.com/OWNER/ClipVault.git
+git clone https://github.com/yousefmoh2399/mac-clipboard.git
 cd ClipVault
 ./build.sh --install   # builds ClipVault.app, installs to /Applications, launches
 swift test             # unit tests for the history logic

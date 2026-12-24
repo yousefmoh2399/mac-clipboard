@@ -84,7 +84,7 @@ enum KeyNames {
 /// public repository exists; the update check opens its Releases page.
 enum AppInfo {
     static let version = "1.1.0"
-    static let githubRepo = "OWNER/ClipVault"
+    static let githubRepo = "yousefmoh2399/mac-clipboard"
     static var releasesURL: URL {
         URL(string: "https://github.com/\(githubRepo)/releases")!
     }
