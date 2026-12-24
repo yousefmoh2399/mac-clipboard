@@ -5,13 +5,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "==> Building (release)…"
-swift build -c release
+swift build -c release --arch arm64 --arch x86_64
 
 APP="ClipVault.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-cp ".build/release/ClipVault" "$APP/Contents/MacOS/ClipVault"
+cp ".build/apple/Products/Release/ClipVault" "$APP/Contents/MacOS/ClipVault"
 cp "Resources/Info.plist" "$APP/Contents/Info.plist"
 
 # App icon: generate .icns from the bundled PNG using macOS tools.
