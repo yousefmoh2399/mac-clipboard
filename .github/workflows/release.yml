@@ -1,0 +1,44 @@
+name: Release ClipVault
+
+# Push a version tag (git tag v1.1.0 && git push origin v1.1.0) and this
+# builds ClipVault on a real Mac and publishes a GitHub Release with a
+# downloadable DMG + ZIP attached.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        run: swift test
+
+      - name: Build ClipVault.app
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Package ZIP and DMG
+        run: |
+          ditto -c -k --keepParent ClipVault.app ClipVault-macOS.zip
+          mkdir -p dmg-staging
+          cp -R ClipVault.app dmg-staging/
+          ln -s /Applications dmg-staging/Applications
+          hdiutil create -volname ClipVault -srcfolder dmg-staging \
+            -ov -format UDZO ClipVault.dmg
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            ClipVault.dmg ClipVault-macOS.zip \
+            --title "ClipVault ${GITHUB_REF_NAME}" \
+            --generate-notes

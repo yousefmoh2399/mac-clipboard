@@ -1,0 +1,7 @@
+.build/
+ClipVault.app/
+*.zip
+*.dmg
+dmg-staging/
+.DS_Store
+xcuserdata/

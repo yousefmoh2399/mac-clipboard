@@ -1,0 +1,36 @@
+name: Build ClipVault for macOS
+
+# يبني التطبيق على جهاز Mac حقيقي عند GitHub، فتقدر تنزّل النسخة
+# الجاهزة من غير ما تثبّت Swift أو Xcode عندك.
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch: # تشغيل يدوي من تبويب Actions
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Run tests
+        run: swift test
+
+      - name: Build ClipVault.app
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Zip the app
+        run: ditto -c -k --keepParent ClipVault.app ClipVault-macOS.zip
+
+      - name: Upload downloadable app
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClipVault-macOS
+          path: ClipVault-macOS.zip
+          retention-days: 30
